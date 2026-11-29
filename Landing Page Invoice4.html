@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Invoice #INV2026SELACRA-003 — Unpaid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================================
+           Design Tokens
+           ============================================================ */
+        :root {
+            --brand: #4f46e5;
+            --brand-light: #eef2ff;
+            --brand-dark: #3730a3;
+
+            /* Wise brand */
+            --wise-green: #9fe870;
+            --wise-green-hover: #8fdb5c;
+            --wise-forest: #163300;
+
+            --danger: #dc2626;
+            --danger-light: #fef2f2;
+            --danger-border: #fecaca;
+            --danger-strong: #991b1b;
+
+            --warning: #d97706;
+            --warning-light: #fffbeb;
+            --warning-border: #fde68a;
+            --warning-strong: #92400e;
+
+            --success: #059669;
+            --success-light: #ecfdf5;
+            --success-border: #a7f3d0;
+            --success-strong: #065f46;
+
+            --ink: #0f172a;
+            --ink-2: #1e293b;
+            --body: #334155;
+            --muted: #64748b;
+            --subtle: #94a3b8;
+
+            --border: #e2e8f0;
+            --border-2: #cbd5e1;
+
+            --surface: #ffffff;
+            --surface-2: #f8fafc;
+            --bg: #f1f5f9;
+
+            --r-sm: 6px;
+            --r-md: 10px;
+            --r-lg: 14px;
+            --r-xl: 20px;
+
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 12px 32px -8px rgba(15, 23, 42, 0.12);
+            --shadow-xl: 0 24px 48px -12px rgba(15, 23, 42, 0.16);
+        }
+
+        /* ============================================================
+           Reset & Base
+           ============================================================ */
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--ink);
+            background: var(--bg);
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        ::selection { background: rgba(79, 70, 229, 0.16); }
+
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid var(--brand);
+            outline-offset: 2px;
+            border-radius: var(--r-sm);
+        }
+
+        /* ============================================================
+           Keyframes
+           ============================================================ */
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes gradientMove {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes accentSweep {
+            0% { transform: translateX(-120%); }
+            55%, 100% { transform: translateX(220%); }
+        }
+
+        @keyframes watermarkFloat {
+            0%, 100% { transform: translate(-50%, -50%) rotate(-30deg) scale(1); }
+            50%      { transform: translate(-50%, -48.5%) rotate(-30deg) scale(1.015); }
+        }
+
+        @keyframes lineGrow {
+            from { transform: scaleX(0); }
+            to   { transform: scaleX(1); }
+        }
+
+        @keyframes balanceGlow {
+            0%, 100% { text-shadow: 0 2px 4px rgba(217, 119, 6, 0.16); }
+            50%      { text-shadow: 0 2px 16px rgba(217, 119, 6, 0.36); }
+        }
+
+        @keyframes dotPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.45); }
+            70%      { box-shadow: 0 0 0 6px rgba(217, 119, 6, 0); }
+        }
+
+        @keyframes shineSweep {
+            0% { transform: translateX(-160%) skewX(-20deg); }
+            60%, 100% { transform: translateX(320%) skewX(-20deg); }
+        }
+
+        @keyframes itemReveal {
+            from { opacity: 0; transform: translateX(-8px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
+        /* ============================================================
+           Layout
+           ============================================================ */
+        .invoice-container {
+            position: relative;
+            max-width: 880px;
+            margin: 0 auto;
+            background: var(--surface);
+            border-radius: var(--r-xl);
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+            opacity: 0;
+            animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .accent-bar {
+            position: relative;
+            height: 5px;
+            overflow: hidden;
+            background: linear-gradient(90deg, #d97706 0%, #f59e0b 25%, #4f46e5 50%, #f59e0b 75%, #d97706 100%);
+            background-size: 200% 200%;
+            animation: gradientMove 6s linear infinite;
+        }
+        .accent-bar::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            width: 45%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+            animation: accentSweep 4.5s ease-in-out infinite;
+        }
+
+        .unpaid-watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 96px;
+            font-weight: 800;
+            letter-spacing: 12px;
+            color: rgba(217, 119, 6, 0.06);
+            border: 8px solid rgba(217, 119, 6, 0.06);
+            padding: 6px 32px 6px 42px;
+            border-radius: 18px;
+            white-space: nowrap;
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+            animation: watermarkFloat 9s ease-in-out infinite;
+        }
+
+        .invoice-body {
+            position: relative;
+            z-index: 1;
+            padding: 44px 48px 40px;
+        }
+
+        /* ============================================================
+           Header
+           ============================================================ */
+        .header {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 24px;
+            padding-bottom: 28px;
+            margin-bottom: 28px;
+            border-bottom: 1px solid var(--border);
+            opacity: 0;
+            animation: slideUpFade 0.6s 0.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .header::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -1px;
+            height: 2px;
+            width: 100%;
+            background: linear-gradient(90deg, var(--warning), var(--brand), var(--warning));
+            transform: scaleX(0);
+            transform-origin: left;
+            animation: lineGrow 1s 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            border-radius: 2px;
+        }
+
+        .invoice-eyebrow {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--warning);
+            margin-bottom: 6px;
+        }
+
+        .invoice-number {
+            margin: 0 0 10px;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--ink);
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+
+        .invoice-subtitle {
+            margin: 0 0 4px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--ink-2);
+        }
+
+        .invoice-domain {
+            margin: 0;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .header-status {
+            flex: 0 0 auto;
+            padding-top: 4px;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            border: 1px solid;
+        }
+
+        .status-unpaid {
+            background: var(--warning-light);
+            color: var(--warning-strong);
+            border-color: var(--warning-border);
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--warning);
+            animation: dotPulse 2s ease-in-out infinite;
+        }
+
+        /* ============================================================
+           Meta Row
+           ============================================================ */
+        .meta-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+            overflow: hidden;
+            margin-bottom: 28px;
+            background: var(--surface);
+            opacity: 0;
+            animation: slideUpFade 0.6s 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .meta-item {
+            padding: 14px 20px;
+            border-right: 1px solid var(--border);
+        }
+        .meta-item:last-child { border-right: none; }
+
+        .meta-label {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--subtle);
+            margin-bottom: 4px;
+        }
+
+        .meta-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .meta-value.is-unpaid { color: var(--warning-strong); }
+
+        /* ============================================================
+           Amount Card
+           ============================================================ */
+        .amount-card {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            padding: 24px 28px;
+            margin-bottom: 32px;
+            background: linear-gradient(135deg, var(--warning-light) 0%, #fefce8 100%);
+            border: 1px solid var(--warning-border);
+            border-radius: var(--r-lg);
+            overflow: hidden;
+            opacity: 0;
+            animation: slideUpFade 0.6s 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .amount-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--warning);
+        }
+
+        .amount-main {
+            flex: 0 0 auto;
+            padding-right: 32px;
+            border-right: 1px solid var(--warning-border);
+        }
+
+        .amount-label {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--warning-strong);
+            margin-bottom: 6px;
+        }
+
+        .amount-figure {
+            font-size: 38px;
+            font-weight: 700;
+            color: var(--warning-strong);
+            letter-spacing: -1.5px;
+            line-height: 1.05;
+            margin-bottom: 4px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .amount-due {
+            font-size: 12px;
+            color: var(--muted);
+        }
+        .amount-due strong {
+            color: var(--warning-strong);
+            font-weight: 600;
+        }
+
+        .amount-note {
+            flex: 1;
+        }
+
+        .amount-note-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--warning-strong);
+            margin-bottom: 4px;
+        }
+
+        .amount-note p {
+            margin: 0;
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        /* ============================================================
+           Billing Grid
+           ============================================================ */
+        .billing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 36px;
+            opacity: 0;
+            animation: slideUpFade 0.6s 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .billing-card {
+            padding: 18px 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .billing-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--border-2);
+            box-shadow: var(--shadow-md);
+        }
+
+        .billing-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .billing-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--brand-light);
+            color: var(--brand);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 28px;
+        }
+
+        .billing-label {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--subtle);
+        }
+
+        .billing-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 2px;
+        }
+
+        .billing-role {
+            font-size: 12.5px;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .billing-detail {
+            font-size: 12px;
+            color: var(--subtle);
+            line-height: 1.5;
+        }
+
+        .billing-detail a {
+            color: var(--brand);
+            text-decoration: none;
+        }
+        .billing-detail a:hover { text-decoration: underline; }
+
+        /* ============================================================
+           Table
+           ============================================================ */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-bottom: 28px;
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            background: var(--surface);
+            opacity: 0;
+            animation: slideUpFade 0.6s 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        thead th {
+            background: var(--surface-2);
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            text-align: left;
+            padding: 13px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tbody td {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border);
+            font-size: 13.5px;
+            vertical-align: top;
+        }
+        tbody tr:last-child td { border-bottom: none; }
+
+        tbody tr {
+            transition: background-color 0.2s ease;
+            background: var(--surface);
+        }
+        tbody tr:hover { background: var(--surface-2); }
+
+        .text-right { text-align: right; }
+        .tabular { font-variant-numeric: tabular-nums; }
+
+        /* ============================================================
+           Task Description
+           ============================================================ */
+        .task-desc {
+            font-weight: 500;
+            color: var(--ink);
+            max-width: 440px;
+            font-size: 13.5px;
+            line-height: 1.5;
+        }
+
+        .task-title {
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 2px;
+        }
+
+        .task-url {
+            display: inline-block;
+            margin: 6px 0 10px;
+            padding: 3px 9px;
+            font-size: 11.5px;
+            font-weight: 500;
+            color: var(--brand);
+            background: rgba(79, 70, 229, 0.06);
+            border-radius: var(--r-sm);
+            text-decoration: none;
+            word-break: break-all;
+            transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .task-url:hover {
+            background: rgba(79, 70, 229, 0.12);
+            color: var(--brand-dark);
+            box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.08);
+        }
+
+        .task-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .task-desc > .task-list > li {
+            font-weight: 600;
+            color: var(--ink);
+            font-size: 12.5px;
+            margin: 16px 0 6px;
+            padding-bottom: 6px;
+            border-bottom: 1px dashed var(--border);
+            opacity: 0;
+            animation: itemReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .task-desc > .task-list > li:first-child { margin-top: 6px; }
+        .task-desc > .task-list > li:nth-child(1) { animation-delay: 0.40s; }
+        .task-desc > .task-list > li:nth-child(2) { animation-delay: 0.48s; }
+        .task-desc > .task-list > li:nth-child(3) { animation-delay: 0.56s; }
+        .task-desc > .task-list > li:nth-child(4) { animation-delay: 0.64s; }
+        .task-desc > .task-list > li:nth-child(5) { animation-delay: 0.72s; }
+
+        .task-desc > .task-list > li > .task-list {
+            margin: 6px 0 0;
+            padding: 0;
+        }
+
+        .task-desc > .task-list > li > .task-list > li {
+            position: relative;
+            padding-left: 16px;
+            font-weight: 400;
+            color: var(--body);
+            font-size: 12px;
+            line-height: 1.55;
+            margin: 4px 0;
+        }
+
+        .task-desc > .task-list > li > .task-list > li::before {
+            content: "";
+            position: absolute;
+            left: 2px;
+            top: 7px;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--brand);
+            opacity: 0.5;
+        }
+
+        /* ============================================================
+           Status Badges
+           ============================================================ */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            transition: transform 0.2s ease;
+        }
+        .status-badge:hover { transform: scale(1.05); }
+
+        .status-completed {
+            position: relative;
+            overflow: hidden;
+            background: var(--success-light);
+            color: var(--success);
+            border: 1px solid transparent;
+        }
+        .status-completed::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.85), transparent);
+            animation: shineSweep 4s ease-in-out infinite;
+            animation-delay: 1.8s;
+            pointer-events: none;
+        }
+
+        /* ============================================================
+           Summary Card
+           ============================================================ */
+        .summary-wrapper {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 8px;
+            opacity: 0;
+            animation: slideUpFade 0.6s 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .summary-card {
+            width: 360px;
+            max-width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+        .summary-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .summary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface-2);
+        }
+
+        .summary-title {
+            margin: 0;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+        }
+
+        .summary-status {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--warning-strong);
+            background: var(--warning-light);
+            padding: 3px 9px;
+            border-radius: 999px;
+            border: 1px solid var(--warning-border);
+        }
+
+        .summary-rows {
+            padding: 14px 20px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 6px 0;
+            font-size: 13px;
+            color: var(--muted);
+            opacity: 0;
+            animation: slideUpFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .summary-row:nth-child(1) { animation-delay: 0.46s; }
+        .summary-row:nth-child(2) { animation-delay: 0.51s; }
+        .summary-row:nth-child(3) { animation-delay: 0.56s; }
+        .summary-row:nth-child(4) { animation-delay: 0.61s; }
+        .summary-row:nth-child(5) { animation-delay: 0.66s; }
+        .summary-row:nth-child(6) { animation-delay: 0.71s; }
+
+        .summary-row span:last-child {
+            font-weight: 500;
+            color: var(--ink);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .summary-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 10px 0;
+        }
+
+        .summary-balance {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background: var(--warning-light);
+            border-top: 1px solid var(--warning-border);
+        }
+
+        .summary-balance-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--warning-strong);
+        }
+
+        .summary-balance-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--warning-strong);
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.5px;
+            animation: balanceGlow 3s ease-in-out infinite;
+        }
+
+        /* ============================================================
+           Payment Details Card
+           ============================================================ */
+        .payment-confirmation {
+            margin-top: 32px;
+            background: linear-gradient(135deg, var(--surface) 0%, var(--warning-light) 100%);
+            border: 1px solid var(--warning-border);
+            border-radius: var(--r-lg);
+            overflow: hidden;
+            opacity: 0;
+            animation: slideUpFade 0.6s 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .payment-confirmation-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 24px;
+            background: var(--warning-light);
+            border-bottom: 1px solid var(--warning-border);
+        }
+
+        .payment-confirmation-header svg {
+            color: var(--warning-strong);
+        }
+
+        .payment-confirmation-header h3 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .payment-confirmation-body {
+            padding: 24px;
+        }
+
+        .payment-confirmation-body p {
+            margin: 0 0 16px;
+            font-size: 13.5px;
+            color: var(--body);
+            line-height: 1.6;
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .payment-item {
+            background: var(--surface);
+            padding: 14px 16px;
+            border-radius: var(--r-md);
+            border: 1px solid var(--border);
+        }
+
+        .payment-item-label {
+            display: block;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--subtle);
+            margin-bottom: 4px;
+        }
+
+        .payment-item-value {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--ink);
+            word-break: break-all;
+        }
+
+        .payment-item-value a {
+            color: var(--brand);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .payment-item-value a:hover { text-decoration: underline; }
+
+        /* ---- Unpaid notice bar ---- */
+        .unpaid-notice {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 18px;
+            background: var(--warning-light);
+            border: 1px solid var(--warning-border);
+            border-radius: var(--r-md);
+        }
+
+        .unpaid-notice svg {
+            color: var(--warning-strong);
+            flex: 0 0 auto;
+        }
+
+        .unpaid-notice-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--warning-strong);
+            line-height: 1.3;
+        }
+
+        .unpaid-notice-sub {
+            font-size: 12.5px;
+            color: var(--muted);
+        }
+
+        /* ============================================================
+           Footer
+           ============================================================ */
+        .footer {
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 12px;
+            color: var(--muted);
+            opacity: 0;
+            animation: slideUpFade 0.6s 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .footer p { margin: 0 0 4px; }
+        .footer p:last-child { margin-bottom: 0; }
+        .footer strong { color: var(--ink-2); font-weight: 600; }
+        .footer .unpaid-note { color: var(--warning-strong); font-weight: 600; }
+
+        /* ============================================================
+           Print Button
+           ============================================================ */
+        .print-btn {
+            display: block;
+            width: 220px;
+            margin: 32px auto 0;
+            padding: 14px;
+            background: var(--brand);
+            color: #fff;
+            text-align: center;
+            border: none;
+            border-radius: var(--r-md);
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.25);
+            opacity: 0;
+            animation: slideUpFade 0.6s 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .print-btn:hover {
+            background: var(--brand-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 18px -4px rgba(79, 70, 229, 0.4);
+        }
+        .print-btn:active {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px -1px rgba(79, 70, 229, 0.35);
+        }
+
+        /* ============================================================
+           Responsive
+           ============================================================ */
+        @media (max-width: 720px) {
+            body { padding: 20px 12px; }
+            .invoice-body { padding: 28px 22px 26px; }
+            .unpaid-watermark { font-size: 64px; letter-spacing: 8px; padding: 4px 20px 4px 28px; }
+
+            .header { flex-direction: column; gap: 16px; padding-bottom: 22px; margin-bottom: 22px; }
+            .header-status { padding-top: 0; }
+            .invoice-number { font-size: 22px; }
+
+            .meta-row { grid-template-columns: 1fr 1fr; }
+            .meta-item { border-bottom: 1px solid var(--border); }
+            .meta-item:nth-child(2n) { border-right: none; }
+            .meta-item:nth-last-child(-n+2) { border-bottom: none; }
+
+            .amount-card { flex-direction: column; align-items: stretch; gap: 16px; padding: 20px 22px; }
+            .amount-main { padding-right: 0; padding-bottom: 16px; border-right: none; border-bottom: 1px solid var(--warning-border); }
+            .amount-figure { font-size: 32px; }
+
+            .billing-grid { grid-template-columns: 1fr; }
+            .payment-grid { grid-template-columns: 1fr; }
+
+            thead { display: none; }
+            tbody tr { display: flex; flex-wrap: wrap; padding: 16px; border: 1px solid var(--border); border-radius: var(--r-md); margin-bottom: 12px; background: var(--surface); }
+            tbody tr:last-child { margin-bottom: 0; }
+            tbody td { display: block; flex: 1 1 50%; padding: 10px 0; border-bottom: none; font-size: 13px; }
+            tbody td::before {
+                content: attr(data-label);
+                display: block;
+                font-size: 10px;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                color: var(--subtle);
+                margin-bottom: 4px;
+            }
+            tbody td.task-desc { flex: 0 0 100%; padding: 0 0 16px; margin-bottom: 12px; border-bottom: 1px solid var(--border); max-width: none; }
+            tbody td.task-desc::before { display: none; }
+            tbody td:last-child { padding-bottom: 0; }
+            .text-right { text-align: left; }
+
+            .summary-wrapper { justify-content: stretch; }
+            .summary-card { width: 100%; }
+
+            .footer { margin-top: 28px; }
+        }
+
+        @media (max-width: 480px) {
+            .invoice-body { padding: 22px 16px 20px; }
+            .meta-row { grid-template-columns: 1fr; }
+            .meta-item { border-right: none; }
+            .meta-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--border); }
+            .meta-item:last-child { border-bottom: none; }
+            .amount-figure { font-size: 28px; }
+            .summary-balance-value { font-size: 20px; }
+        }
+
+        /* ============================================================
+           Reduced Motion & Print
+           ============================================================ */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
+        }
+
+        @media print {
+            body { background: #fff; padding: 0; }
+            *, *::before, *::after {
+                animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important;
+                box-shadow: none !important; text-shadow: none !important;
+            }
+            .invoice-container { border-radius: 0; max-width: 100%; box-shadow: none; }
+            .accent-bar, .accent-bar::after, .header::after, .status-dot, .status-completed::after { display: none; }
+            .unpaid-watermark { transform: translate(-50%, -50%) rotate(-30deg) !important; color: rgba(217, 119, 6, 0.08); border-color: rgba(217, 119, 6, 0.08); }
+            .billing-card:hover, .summary-card:hover, tbody tr:hover { transform: none !important; box-shadow: none !important; }
+            .print-btn { display: none; }
+            .task-url { color: var(--ink); background: transparent; padding: 0; }
+            tbody tr { page-break-inside: avoid; }
+            .summary-wrapper { page-break-inside: avoid; }
+            .payment-confirmation { page-break-inside: avoid; border: 1px solid #fde68a; }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="invoice-container" role="main" aria-label="Invoice INV2026SELACRA-004 — UNPAID – Service Fee">
+        <div class="accent-bar" aria-hidden="true"></div>
+        <div class="unpaid-watermark" aria-hidden="true">UNPAID – Service Fee</div>
+
+        <div class="invoice-body">
+
+            <!-- Header -->
+            <header class="header">
+                <div class="header-brand">
+                    <div class="invoice-eyebrow">Invoice</div>
+                    <h1 class="invoice-number">#INV2026SELACRA-004</h1>
+                    <p class="invoice-subtitle">Real Estate Website Landing Page &amp; Social Media Updates</p>
+                    <p class="invoice-domain">https://sellingaccra.com/</p>
+                </div>
+                <div class="header-status">
+                    <span class="status-pill status-unpaid">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        UNPAID – Service Fee
+                    </span>
+                </div>
+            </header>
+
+            <!-- Meta Row -->
+            <div class="meta-row">
+                <div class="meta-item">
+                    <div class="meta-label">Issue Date</div>
+                    <div class="meta-value">Nov 29, 2026</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Due Date</div>
+                    <div class="meta-value is-unpaid">Dec 5, 2026</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Date Paid</div>
+                    <div class="meta-value">—</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Billing Period</div>
+                    <div class="meta-value">Nov 22 — Nov 28, 2026</div>
+                </div>
+            </div>
+
+            <!-- Amount Card -->
+            <section class="amount-card" aria-label="Amount due">
+                <div class="amount-main">
+                    <div class="amount-label">Amount Due</div>
+                    <div class="amount-figure">$70.00</div>
+                    <div class="amount-due">Due on <strong>Dec 5, 2026</strong> via Wise</div>
+                </div>
+                <div class="amount-note">
+                    <div class="amount-note-title">Payment pending</div>
+                    <p>Balance of $70.00 USD is awaiting payment. Please include reference <strong>INV2026SELACRA-004</strong> when sending payment.</p>
+                </div>
+            </section>
+
+            <!-- Billing Grid -->
+            <section class="billing-grid" aria-label="Billing information">
+                <div class="billing-card">
+                    <div class="billing-header">
+                        <div class="billing-icon" aria-hidden="true">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <span class="billing-label">Billed To</span>
+                    </div>
+                    <div class="billing-name">Beatrix Ayache</div>
+                    <div class="billing-role">Realtor Agent</div>
+                    <div class="billing-detail">Owner of Selling Accra — sellingaccra.com</div>
+                    <div class="billing-detail">WhatsApp: 💥Beatrix Ayache <a href="https://wa.me/+233549281560" target="_blank" rel="noopener">+233 54 928 1560</a>
+                    </div>
+                </div>
+                <div class="billing-card">
+                    <div class="billing-header">
+                        <div class="billing-icon" aria-hidden="true">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                            </svg>
+                        </div>
+                        <span class="billing-label">Billed From</span>
+                    </div>
+                    <div class="billing-name">Brian Dalisay Gicaro</div>
+                    <div class="billing-role">Website Developer</div>
+                    <div class="billing-detail">
+                        Virtual Assistant / Freelancer<br>
+                        WhatsApp: Brian Gicaro <a href="https://wa.me/639692133420" target="_blank" rel="noopener">+63 969 213 3420</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Line Items -->
+            <section class="table-wrapper" aria-label="Line items">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Task Description</th>
+                            <th>Status</th>
+                            <th class="text-right">Hours</th>
+                            <th class="text-right">Rate</th>
+                            <th class="text-right">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="task-desc" data-label="Task Description">
+                                <div class="task-title">Cantonments Townhouses Landing Page — Creation &amp; Revisions</div>
+                                URL: <a class="task-url" href="https://sellingaccra.com/for-sale/cantonments-townhouses/" target="_blank" rel="noopener">https://sellingaccra.com/for-sale/cantonments-townhouses/</a>
+                                <ul class="task-list">
+                                    <li>
+                                        1. 2nd Landing Page Replication &amp; Improvement
+                                        <ul class="task-list">
+                                            <li>Replicated and refined the second property landing page layout for Cantonments Townhouses</li>
+                                            <li>Improved visual hierarchy, section flow, and listing presentation</li>
+                                            <li>Create custom an personalize permalinks unto /for-sale/cantonments-townhouses/</li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        2. Branding, Media &amp; Asset Hosting
+                                        <ul class="task-list">
+                                            <li>Replaced and enhanced brand logo assets for crisp display</li>
+                                            <li>Enhanced gallery slide images with branding watermarks</li>
+                                            <li>Hosted image assets via reliable URLs and linked them cleanly across the page</li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        3. Navigation Listings, Custom Code &amp; UI/UX Polish
+                                        <ul class="task-list">
+                                            <li>Added and edited listing navigation items and property sections</li>
+                                            <li>Implemented custom code adjustments and refined UI/UX with styles and animations</li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        4. Cross-Device &amp; Cross-Browser Testing
+                                        <ul class="task-list">
+                                            <li>Tested and verified layout responsiveness and interactive controls on desktop and mobile views</li>
+                                            <li>Checked rendering and behavior across web browsers</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </td>
+                            <td data-label="Status"><span class="status-badge status-completed">Completed</span></td>
+                            <td class="text-right tabular" data-label="Hours">10h</td>
+                            <td class="text-right tabular" data-label="Rate">$7.00</td>
+                            <td class="text-right tabular" data-label="Amount">$70.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Summary Card -->
+            <section class="summary-wrapper" aria-label="Invoice summary">
+                <div class="summary-card">
+                    <div class="summary-header">
+                        <h2 class="summary-title">Summary</h2>
+                        <span class="summary-status">UNPAID – Service Fee</span>
+                    </div>
+                    <div class="summary-rows">
+                        <div class="summary-row">
+                            <span>Subtotal (Completed Tasks)</span>
+                            <span>$70.00</span>
+                        </div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-row">
+                            <span>Total Hours Logged</span>
+                            <span>10h</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Hourly Rate</span>
+                            <span>$7.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Amount Paid</span>
+                            <span>$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Balance Remaining</span>
+                            <span>$70.00</span>
+                        </div>
+                    </div>
+                    <div class="summary-balance">
+                        <span class="summary-balance-label">Balance Due</span>
+                        <span class="summary-balance-value">$70.00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Payment Details -->
+            <section class="payment-confirmation" aria-label="Payment details">
+                <div class="payment-confirmation-header">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <h3>Payment Details</h3>
+                </div>
+                <div class="payment-confirmation-body">
+                    <p>Payment for <strong>Invoice #INV2026SELACRA-004</strong> is currently <strong>unpaid</strong>. Please remit <strong>$70.00 USD</strong> via <strong>Wise</strong> using the details below.</p>
+
+                    <div class="payment-grid">
+                        <div class="payment-item">
+                            <span class="payment-item-label">Amount Due</span>
+                            <span class="payment-item-value" style="font-weight: 600; color: var(--warning-strong);">$70.00 USD</span>
+                        </div>
+                        <div class="payment-item">
+                            <span class="payment-item-label">Due Date</span>
+                            <span class="payment-item-value">Dec 5, 2026</span>
+                        </div>
+                        <div class="payment-item">
+                            <span class="payment-item-label">Payment Method</span>
+                            <span class="payment-item-value">Wise (TransferWise)</span>
+                        </div>
+                        <div class="payment-item">
+                            <span class="payment-item-label">Reference</span>
+                            <span class="payment-item-value" style="font-weight: 600;">INV2026SELACRA-004</span>
+                        </div>
+                        <div class="payment-item">
+                            <span class="payment-item-label">Pay To</span>
+                            <span class="payment-item-value">BRIAN DALISAY GICARO<br><span style="color: var(--muted); font-size: 11.5px;">(@briandalisayg1)</span></span>
+                        </div>
+                        <div class="payment-item">
+                            <span class="payment-item-label">Contact</span>
+                            <span class="payment-item-value"><a href="https://wa.me/639692133420" target="_blank" rel="noopener">+63 969 213 3420</a></span>
+                        </div>
+                    </div>
+
+                    <div class="unpaid-notice">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        <div>
+                            <div class="unpaid-notice-title">Payment pending — $70.00 USD due</div>
+                            <div class="unpaid-notice-sub">Once payment is sent, please share confirmation so this invoice can be marked as paid.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>Thank you for your business! If you have any questions regarding this invoice, please contact Brian Gicaro.</p>
+                <p class="unpaid-note">Status: UNPAID – Service Fee — balance of $70.00 USD outstanding.</p>
+                <p><strong>Invoice #INV2026SELACRA-004</strong> — Generated on Nov 29, 2026</p>
+            </footer>
+
+            <button class="print-btn" onclick="window.print()">Print / Save Invoice</button>
+        </div>
+    </main>
+
+</body>
+</html>
